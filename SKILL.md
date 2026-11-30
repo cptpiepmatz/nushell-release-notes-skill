@@ -133,6 +133,11 @@ does not disappear into an "Other changes" list.
   existing "User-facing changes" heading. It should make the change clear even
   in a table of contents: prefer "`<command>` accepts `<input type>`" over
   "Command improvements".
+- Use inline code spans delimited by single backticks for code in titles,
+  including command names, flags, settings, and syntax. This distinguishes code
+  from ordinary prose and prevents ambiguous or confusing titles; for example,
+  write "`where` accepts closures" rather than "Where accepts closures". Do not
+  use fenced code blocks in headings.
 - A separate prose paragraph can be used as a medium entry even without a
   heading. Still, always recommend an explicit custom title to ensure the
   intended release-note variant is used, rather than relying on the PR title.
