@@ -43,7 +43,8 @@ changes; use `n/a` only after establishing that the change does not affect users
    - Substantial complexity or user impact requiring a structured explanation:
      **large/complex**.
    Choose by user impact and explanation needs, not by diff size or implementation
-   complexity alone.
+   complexity alone. Do not mix small entries with medium/large entries; apply
+   the grouping rules under [Multiple independent changes](#multiple-independent-changes).
 6. **Draft and check.** Apply the writing rules and the chosen variant below,
    then review the final checklist. If essential behavior is unclear, inspect
    further or ask a focused question rather than inventing details.
@@ -187,11 +188,18 @@ structure.
 
 A single code change can produce several independent user-facing changes.
 Describe them as separate entries within the same "User-facing changes"
-section, choosing the appropriate variant for each. Mixing variants is fine.
+section, subject to these grouping rules:
 
-- Use separate bullets for multiple small changes.
-- Give each medium or large entry its own custom title so entries can be
-  identified and moved independently.
+- Multiple small entries are allowed: use separate bullets when all changes
+  are small.
+- Multiple medium/large entries are allowed, including a combination of medium
+  and large entries. Give each its own custom title so entries can be identified
+  and moved independently.
+- **Do not mix small entries with medium/large entries.** If the changes would
+  otherwise call for both, incorporate each small change into the most
+  appropriate medium/large entry instead of making it a separate entry. A brief
+  sentence or bullet within that entry is fine; it is part of the larger entry,
+  not a standalone small-change entry.
 - Make every entry self-contained. Do not refer to another entry with wording
   such as "the change above"; release-note editors may reorder or separate them.
 - Split only genuinely independent changes. Related behavior, limitations,
@@ -209,6 +217,8 @@ Before returning the text, check:
   without the rest of the PR?
 - Is the variant proportional to the explanation needed, with every breaking
   change using at least the medium variant?
+- Does the section avoid mixing small entries with medium/large entries,
+  incorporating any small changes into the latter when needed?
 - Are titles informative in a table of contents and heading levels consistent
   with the repository's PR template?
 - Are examples useful and consistent with the change, with no invented output
